@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MLem Milk Tea &amp; Banh Mi — Phinney Ave N, Seattle</title>
+<meta name="description" content="MLem Milk Tea & Banh Mi: bubble tea, fresh fruit smoothies, Vietnamese coffee and banh mi sandwiches at 6013 Phinney Ave N, Seattle. Call (206) 513-7810.">
+<style>
+  :root{
+    --cream:#FFF9F0;
+    --paper:#FFF3E0;
+    --ink:#26312B;
+    --green:#1F5C3D;
+    --green-dark:#17452E;
+    --amber:#E8A33D;
+    --amber-soft:#F7C873;
+    --red:#C4452B;
+    --muted:#5C6A61;
+    --card:#FFFFFF;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(31,92,61,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(circle at 88% 8%, rgba(247,200,115,.55) 0 90px, transparent 91px),
+      radial-gradient(circle at 6% 96%, rgba(232,163,61,.35) 0 70px, transparent 71px),
+      linear-gradient(160deg, var(--green) 0%, var(--green-dark) 100%);
+    color:#FFF7EA;
+    padding:44px 0 40px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .badge{
+    display:inline-block;
+    background:rgba(255,247,234,.14);
+    border:1px solid rgba(255,247,234,.45);
+    color:#FFE9C4;
+    font-size:.78rem;
+    font-weight:600;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:6px 14px;
+    border-radius:999px;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:2.55rem;
+    line-height:1.08;
+    font-weight:700;
+    letter-spacing:.01em;
+  }
+  .hero h1 .amp{color:var(--amber-soft)}
+  .hero .tagline{
+    margin:14px auto 0;
+    max-width:30rem;
+    font-size:1.06rem;
+    color:#F3E8CF;
+  }
+  .rating{
+    margin-top:16px;
+    font-size:.95rem;
+    color:#FFE9C4;
+  }
+  .rating .stars{color:var(--amber-soft);letter-spacing:.12em}
+  .cta-row{
+    margin-top:26px;
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-block;
+    text-decoration:none;
+    font-weight:700;
+    font-size:1.02rem;
+    padding:14px 28px;
+    border-radius:999px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-call{
+    background:var(--amber);
+    color:#2A1D05;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+  }
+  .btn-dir{
+    background:transparent;
+    color:#FFF7EA;
+    border:2px solid rgba(255,247,234,.7);
+  }
+  .hero .where{
+    margin-top:20px;
+    font-size:.92rem;
+    color:#DCE8DC;
+  }
+
+  /* ---------- Sections ---------- */
+  section{padding:38px 0 6px}
+  h2{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:1.55rem;
+    color:var(--green-dark);
+    margin-bottom:6px;
+  }
+  .section-sub{color:var(--muted);font-size:.97rem;margin-bottom:20px}
+
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:520px){.cards{grid-template-columns:1fr}}
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:20px 18px;
+    border-top:5px solid var(--amber);
+  }
+  .card .icon{font-size:1.7rem;line-height:1;margin-bottom:10px}
+  .card h3{font-size:1.08rem;color:var(--green-dark);margin-bottom:5px}
+  .card p{font-size:.93rem;color:var(--muted)}
+  .menu-note{
+    margin-top:16px;
+    background:var(--paper);
+    border-radius:12px;
+    padding:13px 16px;
+    font-size:.92rem;
+    color:var(--ink);
+    text-align:center;
+  }
+
+  /* ---------- Hours & location ---------- */
+  .panel{
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:22px 20px;
+  }
+  table.hours{width:100%;border-collapse:collapse;font-size:.98rem}
+  table.hours td{padding:8px 2px;border-bottom:1px solid #F0E6D2}
+  table.hours tr:last-child td{border-bottom:none}
+  table.hours td.day{font-weight:600;color:var(--green-dark);width:42%}
+  table.hours tr.today td{color:var(--red);font-weight:700}
+  table.hours td.closed{color:var(--red);font-weight:600}
+  .addr{
+    margin-top:18px;
+    padding-top:16px;
+    border-top:1px dashed #E4D5B8;
+    font-size:1rem;
+  }
+  .addr strong{color:var(--green-dark)}
+  .addr a{color:var(--red);font-weight:600;text-decoration:none}
+
+  /* ---------- Contact ---------- */
+  .contact-panel{
+    background:linear-gradient(160deg, var(--green) 0%, var(--green-dark) 100%);
+    color:#FFF7EA;
+    border-radius:var(--radius);
+    padding:28px 22px;
+    text-align:center;
+    box-shadow:var(--shadow);
+  }
+  .contact-panel h2{color:#FFF7EA}
+  .contact-panel p{color:#E9DFC8;font-size:.96rem;margin:6px auto 18px;max-width:26rem}
+  .contact-panel .phone-big{
+    display:block;
+    font-size:1.5rem;
+    font-weight:700;
+    color:var(--amber-soft);
+    text-decoration:none;
+    margin-bottom:6px;
+  }
+  .pay-note{font-size:.85rem;color:#CBDCCB;margin-top:14px}
+
+  footer{
+    text-align:center;
+    padding:34px 20px 40px;
+    color:var(--muted);
+    font-size:.85rem;
+  }
+  footer .fname{
+    font-family:Georgia,"Times New Roman",serif;
+    color:var(--green-dark);
+    font-size:1rem;
+    margin-bottom:4px;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">New on Phinney Ave · Opened October 2026</span>
+    <h1>MLem Milk Tea <span class="amp">&amp;</span> Banh Mi</h1>
+    <p class="tagline">Bubble tea, fresh fruit smoothies, Vietnamese coffee and banh mi sandwiches in Seattle.</p>
+    <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 · 49 reviews on Google</p>
+    <div class="cta-row">
+      <a class="btn btn-call" href="tel:+12065137810">Call (206) 513-7810</a>
+      <a class="btn btn-dir" href="https://www.google.com/maps/search/?api=1&amp;query=MLem+MilkTea+%26+Banh+Mi+6013+Phinney+Ave+N+Seattle+WA+98103">Get Directions</a>
+    </div>
+    <p class="where">6013 Phinney Ave N, Seattle, WA 98103</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="menu" aria-labelledby="menu-h">
+    <h2 id="menu-h">What we serve</h2>
+    <p class="section-sub">From MLem's own Google listing: a variety of bubble teas, fresh fruit smoothies, Vietnamese coffee and sandwiches.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon" aria-hidden="true">🥖</div>
+        <h3>Banh Mi Sandwiches</h3>
+        <p>Vietnamese sandwiches on fresh baguette — including the Pork Banh Mi, praised in Google reviews for its fresh ingredients and excellent bread.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true">🧋</div>
+        <h3>Bubble Tea &amp; Milk Tea</h3>
+        <p>A variety of bubble teas — the drinks MLem is named for, made to order in store.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true">🍓</div>
+        <h3>Fresh Fruit Smoothies</h3>
+        <p>Fresh fruit smoothies, blended in store alongside the tea menu.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true">☕</div>
+        <h3>Vietnamese Coffee</h3>
+        <p>Vietnamese coffee, the classic companion to a banh mi.</p>
+      </div>
+    </div>
+    <p class="menu-note">The full menu is posted in store — call <a href="tel:+12065137810">(206) 513-7810</a> to hear today's offerings.</p>
+  </section>
+
+  <section id="visit" aria-labelledby="visit-h">
+    <h2 id="visit-h">Hours &amp; location</h2>
+    <p class="section-sub">Hours as posted on MLem's Google Business profile.</p>
+    <div class="panel">
+      <table class="hours" id="hours-table">
+        <tr data-day="1"><td class="day">Monday</td><td>9:30 AM – 7:00 PM</td></tr>
+        <tr data-day="2"><td class="day">Tuesday</td><td class="closed">Closed</td></tr>
+        <tr data-day="3"><td class="day">Wednesday</td><td>9:30 AM – 7:00 PM</td></tr>
+        <tr data-day="4"><td class="day">Thursday</td><td>9:30 AM – 7:00 PM</td></tr>
+        <tr data-day="5"><td class="day">Friday</td><td>9:30 AM – 7:00 PM</td></tr>
+        <tr data-day="6"><td class="day">Saturday</td><td>9:30 AM – 7:00 PM</td></tr>
+        <tr data-day="0"><td class="day">Sunday</td><td>11:00 AM – 6:00 PM</td></tr>
+      </table>
+      <p class="addr">
+        <strong>MLem Milk Tea &amp; Banh Mi</strong><br>
+        6013 Phinney Ave N<br>
+        Seattle, WA 98103<br>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=MLem+MilkTea+%26+Banh+Mi+6013+Phinney+Ave+N+Seattle+WA+98103">Open in Google Maps →</a>
+      </p>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="contact-panel">
+      <h2 id="contact-h">Order ahead or say hello</h2>
+      <p>Call the shop to place an order or ask about the menu.</p>
+      <a class="phone-big" href="tel:+12065137810">(206) 513-7810</a>
+      <a class="btn btn-call" href="tel:+12065137810">Call Now</a>
+      <p class="pay-note">Cards accepted: Visa · Mastercard · American Express</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="fname">MLem Milk Tea &amp; Banh Mi</p>
+  <p>6013 Phinney Ave N, Seattle, WA 98103 · (206) 513-7810</p>
+  <p style="margin-top:14px">Free preview built for MLem Milk Tea & Banh Mi — not affiliated.</p>
+</footer>
+
+<script>
+  // Highlight today's row in the hours table.
+  (function () {
+    var today = new Date().getDay();
+    var row = document.querySelector('#hours-table tr[data-day="' + today + '"]');
+    if (row) { row.classList.add('today'); }
+  })();
+</script>
+
+</body>
+</html>

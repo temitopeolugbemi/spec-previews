@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Tap Garden — an employee-owned, pour-your-own taproom and bar in South Lake Union, Seattle. 52 rotating taps, pay per ounce." />
+<link rel="icon" href="data:," />
+<title>Tap Garden — South Lake Union, Seattle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#eef3ec;
+    --bg-deep:#12261a;
+    --ink:#132118;
+    --ink-soft:#4c5e50;
+    --line:#d8e1d6;
+    --accent:#175c36;
+    --accent-hover:#0f4629;
+    --on-accent:#ffffff;
+    --on-deep:#eef4ec;
+    --on-deep-soft:#a9bfae;
+    --dot:#175c36;
+    --dot-alt:#c49a3a;
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1710;
+      --bg-soft:#152219;
+      --bg-deep:#08110b;
+      --ink:#edf3ec;
+      --ink-soft:#a7b8aa;
+      --line:#2a3d2f;
+      --accent:#3da06a;
+      --accent-hover:#4cb57c;
+      --on-accent:#08130c;
+      --on-deep:#eef4ec;
+      --on-deep-soft:#9db4a2;
+      --dot:#5cb784;
+      --dot-alt:#d9b45c;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  a{color:inherit}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+  .narrow{max-width:720px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:52px 0 0}
+  .hero-top{
+    display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;
+    padding-bottom:22px;border-bottom:1px solid var(--line);
+    font-size:13.5px;font-weight:600;letter-spacing:.02em;color:var(--ink-soft);
+  }
+  .hero-top .place{color:var(--ink)}
+  .hero h1{
+    font-family:"Newsreader", Georgia, serif;
+    font-weight:500;
+    font-size:clamp(64px, 17vw, 148px);
+    line-height:.92;
+    letter-spacing:-.02em;
+    margin:34px 0 6px;
+  }
+  .hero h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+  .hero-quote{
+    font-family:"Newsreader", Georgia, serif;
+    font-style:italic;
+    font-size:clamp(21px, 4.6vw, 30px);
+    line-height:1.3;
+    margin:14px 0 0;
+    max-width:620px;
+  }
+  .hero-lede{font-size:18.5px;line-height:1.65;color:var(--ink-soft);max-width:600px;margin:18px 0 0}
+  .hero-lede strong{color:var(--ink);font-weight:600}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 0}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:54px;padding:14px 26px;border-radius:999px;
+    font-size:16.5px;font-weight:700;text-decoration:none;line-height:1;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--accent);color:var(--on-accent)}
+  .btn-primary:hover{background:var(--accent-hover)}
+  @media (prefers-color-scheme: dark){ .btn-primary{color:#07130c} .btn-primary:hover{color:#07130c} }
+  .btn-ghost{border:1.5px solid var(--line);color:var(--ink);background:transparent}
+  .btn-ghost:hover{border-color:var(--ink-soft)}
+  .hero-facts{
+    display:flex;flex-wrap:wrap;gap:10px 28px;margin:28px 0 0;padding:0;list-style:none;
+    font-size:14.5px;font-weight:600;color:var(--ink-soft);
+  }
+  .hero-facts li{display:flex;align-items:center;gap:9px}
+  .hero-facts li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dot-alt);flex:none}
+
+  /* Tap wall — a typographic / graphic device, no photos */
+  .tapwall{
+    margin:44px 0 0;background:var(--bg-deep);color:var(--on-deep);
+    border-radius:var(--radius);padding:26px 24px 22px;
+  }
+  .tapwall-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+  .tapwall-head .big{
+    font-family:"Newsreader", Georgia, serif;font-size:44px;line-height:1;font-weight:500;
+  }
+  .tapwall-head .big span{font-style:italic;color:#8fd0a8}
+  @media (prefers-color-scheme: dark){ .tapwall-head .big span{color:#7cc79c} }
+  .tapwall-head p{margin:0;font-size:14.5px;color:var(--on-deep-soft);max-width:300px;line-height:1.5}
+  .dots{display:grid;grid-template-columns:repeat(13,1fr);gap:10px 8px;margin:22px 0 4px}
+  .dots i{display:block;width:100%;aspect-ratio:1;border-radius:50%;border:2px solid #41604c;background:transparent}
+  .dots i:nth-child(4n+1){background:#3da06a;border-color:#3da06a}
+  .dots i:nth-child(7n+3){background:#c49a3a;border-color:#c49a3a}
+  .dots i:nth-child(9n+5){background:#eef4ec;border-color:#eef4ec}
+  .tapwall figcaption{font-size:13px;color:var(--on-deep-soft);margin-top:12px}
+  figure{margin:0}
+
+  /* ---------- Sections ---------- */
+  section{padding:64px 0 0}
+  .sec-head{max-width:720px}
+  .sec-head h2{
+    font-family:"Newsreader", Georgia, serif;font-weight:500;
+    font-size:clamp(34px, 7vw, 50px);line-height:1.05;letter-spacing:-.01em;margin:0;
+  }
+  .sec-head h2 em{font-style:italic;color:var(--accent)}
+  .sec-head p{color:var(--ink-soft);font-size:17.5px;margin:14px 0 0;max-width:600px}
+
+  /* How it works — numbered editorial list, not cards */
+  .steps{margin:36px 0 0;border-top:1px solid var(--line)}
+  .step{
+    display:grid;grid-template-columns:64px 1fr;gap:6px 18px;
+    padding:26px 0;border-bottom:1px solid var(--line);
+  }
+  .step .num{
+    font-family:"Newsreader", Georgia, serif;font-style:italic;
+    font-size:34px;line-height:1;color:var(--accent);padding-top:2px;
+  }
+  .step h3{font-size:20px;font-weight:700;margin:0 0 6px;letter-spacing:-.01em}
+  .step p{margin:0;color:var(--ink-soft);max-width:560px}
+  @media (min-width:760px){
+    .step{grid-template-columns:110px 240px 1fr;align-items:start}
+    .step .num{font-size:44px}
+    .step h3{padding-top:6px}
+    .step p{padding-top:8px}
+  }
+
+  /* What's on offer — divided rows */
+  .offer{margin:36px 0 0;background:var(--bg-soft);border-radius:var(--radius);padding:8px 24px}
+  .offer-row{padding:26px 0;border-bottom:1px solid var(--line)}
+  .offer-row:last-child{border-bottom:none}
+  .offer-row h3{
+    font-family:"Newsreader", Georgia, serif;font-weight:500;
+    font-size:clamp(24px,5vw,30px);line-height:1.15;margin:0 0 8px;
+  }
+  .offer-row h3 .tag{
+    font-family:"Archivo",sans-serif;font-style:normal;font-size:12px;font-weight:700;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--accent);
+    border:1.5px solid var(--accent);border-radius:999px;padding:4px 10px;
+    vertical-align:middle;margin-left:10px;white-space:nowrap;display:inline-block;transform:translateY(-3px);
+  }
+  .offer-row p{margin:0;color:var(--ink-soft);max-width:620px}
+  .offer-row p strong{color:var(--ink)}
+
+  /* Story */
+  .story p{font-size:18.5px;line-height:1.75;color:var(--ink);max-width:680px;margin:0 0 20px}
+  .story p:first-of-type{margin-top:30px}
+  .story .soft{color:var(--ink-soft)}
+  .story-date{
+    display:inline-block;margin-top:6px;padding:12px 18px;border:1.5px solid var(--line);border-radius:12px;
+    font-size:15px;font-weight:600;
+  }
+  .story-date span{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:500;font-size:17px}
+
+  /* Events strip */
+  .events{
+    margin-top:64px;background:var(--bg-deep);color:var(--on-deep);
+    border-radius:var(--radius);padding:30px 24px;
+    display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;
+  }
+  .events h2{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:28px;margin:0 0 6px;line-height:1.15}
+  .events p{margin:0;color:var(--on-deep-soft);max-width:480px;font-size:16px}
+  .events a{
+    display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;
+    border:1.5px solid #41604c;color:var(--on-deep);text-decoration:none;font-weight:700;font-size:15.5px;flex:none;
+  }
+  .events a:hover{border-color:#8fd0a8}
+
+  /* Visit */
+  .visit-grid{display:grid;gap:28px;margin-top:34px}
+  @media (min-width:760px){ .visit-grid{grid-template-columns:1fr 1fr;gap:44px} }
+  .visit-block h3{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 12px}
+  .address{font-family:"Newsreader",Georgia,serif;font-size:27px;line-height:1.35;margin:0 0 20px}
+  .address .area{display:block;font-size:19px;font-style:italic;color:var(--ink-soft)}
+  .hours-note{font-size:17px;line-height:1.65;color:var(--ink-soft);margin:0;max-width:420px}
+  .hours-note strong{color:var(--ink)}
+  .hours-note a, .contact a.handle{color:var(--accent);font-weight:700;text-decoration-thickness:1.5px;text-underline-offset:3px}
+
+  /* Contact */
+  .contact{padding-bottom:8px}
+  .contact .big-link{
+    font-family:"Newsreader",Georgia,serif;font-weight:500;
+    font-size:clamp(30px,7.5vw,46px);line-height:1.15;margin:22px 0 0;
+  }
+  .contact p{color:var(--ink-soft);max-width:560px;margin:14px 0 0}
+
+  footer{
+    margin-top:72px;border-top:1px solid var(--line);padding:26px 0 34px;
+    display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:baseline;
+  }
+  footer .name{font-family:"Newsreader",Georgia,serif;font-size:19px}
+  footer .legal{font-size:13.5px;color:var(--ink-soft)}
+  .disclaimer{
+    border-top:1px solid var(--line);padding:16px 0 8px;font-size:13.5px;color:var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="place">South Lake Union · Seattle</span>
+      <span>Grand opened December 4, 2026</span>
+    </div>
+
+    <h1>Tap <em>Garden</em></h1>
+    <p class="hero-quote">&ldquo;SLU&rsquo;s newest employee-owned bar &amp; venue.&rdquo;</p>
+    <p class="hero-lede">An <strong>employee-owned, pour-your-own taproom and bar</strong> in South Lake Union. Fifty-two rotating taps, and you do the pouring — as much or as little as you want, paid for by the ounce.</p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=1011+Valley+St%2C+Seattle%2C+WA+98109" target="_blank" rel="noopener">Get Directions <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/tapgardenbar" target="_blank" rel="noopener">@tapgardenbar on Instagram</a>
+    </div>
+
+    <ul class="hero-facts">
+      <li>52 unique rotating taps</li>
+      <li>Pay per ounce</li>
+      <li>Employee-owned &amp; independent</li>
+    </ul>
+
+    <figure class="tapwall" aria-label="A graphic of 52 dots representing Tap Garden's 52 taps">
+      <div class="tapwall-head">
+        <div class="big">52 <span>taps.</span></div>
+        <p>Every tap pours something different, and the line-up keeps rotating.</p>
+      </div>
+      <div class="dots" id="tapDots" aria-hidden="true"></div>
+      <figcaption>One dot for every tap on the wall.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <!-- How it works -->
+  <section aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="how-h">How it <em>works</em></h2>
+        <p>No ordering a full pour and hoping you like it. At Tap Garden, the taps are yours.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num" aria-hidden="true">1.</div>
+          <h3>Pick a tap</h3>
+          <p>Start at the wall: 52 unique taps, rotating, so there is always something new to try alongside returning pours.</p>
+        </div>
+        <div class="step">
+          <div class="num" aria-hidden="true">2.</div>
+          <h3>Pour it yourself</h3>
+          <p>It&rsquo;s self-pour, so you&rsquo;re in control of the glass. Pour as much or as little as you want — a taste, a half, or a full pour.</p>
+        </div>
+        <div class="step">
+          <div class="num" aria-hidden="true">3.</div>
+          <h3>Pay per ounce</h3>
+          <p>You pay only for what you pour, measured by the ounce. Sample widely, or settle in with the one you love.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What's on offer -->
+  <section aria-labelledby="offer-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="offer-h">What&rsquo;s on <em>offer</em></h2>
+      </div>
+      <div class="offer">
+        <div class="offer-row">
+          <h3>52 rotating self-pour taps</h3>
+          <p>The heart of the room: <strong>52 unique taps</strong> that rotate, all pour-your-own and priced by the ounce you pour — never by a pour size you didn&rsquo;t choose.</p>
+        </div>
+        <div class="offer-row">
+          <h3>Cocktails</h3>
+          <p>Not feeling the taps? Tap Garden also serves cocktails, and launched its <strong>first cocktail specials in December 2026</strong>.</p>
+        </div>
+        <div class="offer-row">
+          <h3>Small bites</h3>
+          <p>An <strong>in-house small bites menu</strong> built for the table — something to graze on while you work your way down the tap wall.</p>
+        </div>
+        <div class="offer-row">
+          <h3>Pizza Rasoi <span class="tag">Partner kitchen</span></h3>
+          <p>Partner business <strong>Pizza Rasoi</strong> serves Indian-inspired pizzas at Tap Garden. Start with the <strong>tikka chicken pizza</strong> — it&rsquo;s the owner&rsquo;s favorite.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our story -->
+  <section class="story" aria-labelledby="story-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="story-h">Our <em>story</em></h2>
+      </div>
+      <p>Tap Garden was opened by <strong>Kate</strong>, who previously worked at Tapster Seattle — in this very same space in South Lake Union.</p>
+      <p>When the chance came, she acquired the space and left the franchise behind to run it her own way: as a <strong>local, independent, employee-owned bar</strong>.</p>
+      <p class="soft">It wasn&rsquo;t a solo renovation, either. Neighbors and regulars pitched in and helped with the work of turning the space into Tap Garden.</p>
+      <p><span class="story-date">Grand opening — <span>December 4, 2026</span></span></p>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <div class="wrap">
+    <div class="events">
+      <div>
+        <h2>Events at the Garden</h2>
+        <p>Tap Garden hosts events — including a karaoke night held in its very first week. The latest events are posted on Instagram.</p>
+      </div>
+      <a href="https://www.instagram.com/tapgardenbar" target="_blank" rel="noopener">See latest events →</a>
+    </div>
+  </div>
+
+  <!-- Visit -->
+  <section aria-labelledby="visit-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="visit-h">Visit</h2>
+        <p>Find us in South Lake Union.</p>
+      </div>
+      <div class="visit-grid">
+        <div class="visit-block">
+          <h3>Location</h3>
+          <p class="address">1011 Valley St<span class="area">Seattle, WA 98109 — South Lake Union</span></p>
+          <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=1011+Valley+St%2C+Seattle%2C+WA+98109" target="_blank" rel="noopener">Get Directions <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="visit-block">
+          <h3>Hours</h3>
+          <p class="hours-note">Tap Garden hasn&rsquo;t published regular hours yet. <strong>Current hours are posted on Instagram</strong> — check <a href="https://www.instagram.com/tapgardenbar" target="_blank" rel="noopener">@tapgardenbar</a> before you head over.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="contact-h">Say <em>hello</em></h2>
+      </div>
+      <p class="big-link">Follow along on Instagram:<br><a class="handle" href="https://www.instagram.com/tapgardenbar" target="_blank" rel="noopener">@tapgardenbar</a></p>
+      <p>That&rsquo;s where Tap Garden posts its current hours and its latest events.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:baseline;width:100%">
+    <span class="name">Tap Garden — South Lake Union, Seattle</span>
+    <span class="legal">1011 Valley St, Seattle, WA 98109</span>
+  </div>
+</footer>
+<div class="wrap">
+  <p class="disclaimer">Free preview built for Tap Garden — not affiliated.</p>
+</div>
+
+<script>
+  (function () {
+    var wall = document.getElementById('tapDots');
+    if (!wall) return;
+    for (var i = 0; i < 52; i++) {
+      wall.appendChild(document.createElement('i'));
+    }
+  })();
+</script>
+</body>
+</html>
